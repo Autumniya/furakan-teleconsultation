@@ -11,64 +11,92 @@
   <link rel="icon" href="assets/icone.png">
   <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body class="home">
+  <a class="skip" href="#haut" data-t="skip">Aller au contenu</a>
   <header class="head">
     <div class="in">
       <a class="logo" href="#haut"><img src="assets/icone.png" alt="" width="34" height="34">Furakan</a>
       <nav aria-label="Menu">
         <a href="#patients" data-t="nav_patients">Patients</a>
         <a href="#medecins" data-t="nav_doctors">Médecins</a>
-        <a href="#questions" data-t="nav_questions">Questions</a>
+        <a href="#structures" data-t="nav_org">Établissements</a>
+        <a href="#questions" data-t="nav_questions">Aide</a>
         <a href="#contact" data-t="nav_contact">Contact</a>
       </nav>
       <div class="lang"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
     </div>
   </header>
 
-  <main id="haut">
+  <main id="haut" tabindex="-1">
     <div class="hero">
-      <div class="in">
-        <h1 data-t="h1">Trouver un médecin, préparer un examen, suivre son traitement</h1>
-        <p data-t="sub">Furakan est une application mobile gratuite. Les médecins qui y figurent nous ont envoyé la preuve de leur inscription à l’Ordre.</p>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.ari.furakanpt.furakan" data-t="get">Télécharger sur Google Play</a>
-        <small data-t="get_note">Il n’y a pas encore de version iPhone.</small>
+      <div class="in hero-layout">
+        <div class="hero-copy">
+          <h1 data-t="h1">Trouver un médecin et suivre son traitement</h1>
+          <p data-t="sub">Avec Furakan, vous pouvez aussi préparer vos examens et recevoir des rappels pour vos rendez-vous.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.ari.furakanpt.furakan" data-t="get">Télécharger sur Google Play</a>
+            <a class="btn btn-outline" href="#medecins" data-t="hero_doctors">Je suis médecin</a>
+          </div>
+          <small data-t="get_note">Application gratuite pour les patients. Disponible sur Android pour le moment.</small>
+        </div>
+        <div class="audiences">
+          <a class="audience" href="#patients">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 9.2c0 4.1-8.8 9.8-8.8 9.8S3.2 13.3 3.2 9.2A4.5 4.5 0 0 1 12 7.8a4.5 4.5 0 0 1 8.8 1.4Z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></svg></span>
+            <span><strong data-t="aud_pat">Patients</strong><span data-t="aud_pat_d">Médecins, examens et traitements</span></span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="audience" href="#medecins">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v5a4 4 0 0 0 8 0V3M6 3h4m4 0h4M12 12v3a4 4 0 0 0 8 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span>
+            <span><strong data-t="aud_doc">Furakan Dr</strong><span data-t="aud_doc_d">Gardes, avis et annonces</span></span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+          <a class="audience" href="#structures">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V5h12v16M9 21v-5h6v5M10 9h4m-2-2v4"/></svg></span>
+            <span><strong data-t="aud_org">Établissements</strong><span data-t="aud_org_d">Cliniques, laboratoires et ONG</span></span>
+            <span class="arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
       </div>
     </div>
 
     <section id="patients">
       <div class="in">
         <h2 data-t="pat_h">Pour les patients</h2>
-        <p class="lead" data-t="pat_lead">Vous n’avez pas de compte à créer et nous ne demandons pas votre nom.</p>
-        <dl class="rows">
-          <div><dt data-t="p1">Médecins</dt><dd data-t="p1d">Cherchez par pays, par ville ou par spécialité. Selon le médecin, vous pouvez l’appeler ou lui écrire depuis l’application.</dd></div>
-          <div><dt data-t="p2">Examens</dt><dd data-t="p2d">Glycémie à jeun, bilan lipidique, échographie : chaque fiche explique comment se préparer, puis indique des établissements où faire l’examen.</dd></div>
-          <div><dt data-t="p3">Médicaments</dt><dd data-t="p3d">Saisissez votre ordonnance ou prenez-la en photo. Le téléphone sonne à l’heure de la prise et l’application prévient quand la boîte est presque finie.</dd></div>
-          <div><dt data-t="p4">Rendez-vous</dt><dd data-t="p4d">Un rappel la veille et un autre avant de partir, aux heures que vous choisissez.</dd></div>
-          <div><dt data-t="p5">Symptômes</dt><dd data-t="p5d">L’assistant pose quelques questions, rédige un résumé à montrer au médecin et vous dit quelle spécialité consulter. Il ne pose pas de diagnostic.</dd></div>
-          <div><dt data-t="p6">Urgences</dt><dd data-t="p6d">Les numéros d’urgence du Mali et de la Côte d’Ivoire, les proches à appeler, les hôpitaux et les pharmacies à proximité.</dd></div>
+        <p class="lead" data-t="pat_lead">Pas besoin de créer un compte. Nous vérifions l’inscription à l’Ordre des médecins de l’annuaire.</p>
+        <dl class="rows features patient-features">
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3M9 16h6m-3-3v6"/></svg></span><dt data-t="p1">Trouver un médecin</dt><dd data-t="p1d">Cherchez un médecin par ville, pays ou spécialité. Selon le médecin, vous pouvez l’appeler ou lui écrire.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8"/></svg></span><dt data-t="p2">Préparer un examen</dt><dd data-t="p2d">Faut-il être à jeun ? Où faire l’examen ? Retrouvez les consignes de préparation et les établissements.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 18.5a4.2 4.2 0 0 1 0-6l7-7a4.2 4.2 0 0 1 6 6l-7 7a4.2 4.2 0 0 1-6 0Z"/><path d="m9 9 6 6"/></svg></span><dt data-t="p3">Rappels de médicaments</dt><dd data-t="p3d">Entrez votre ordonnance ou prenez-la en photo. Furakan vous rappelle quand prendre vos médicaments et quand il n’en reste presque plus.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 6 2 2 5-5"/></svg></span><dt data-t="p4">Rendez-vous</dt><dd data-t="p4d">Notez un rendez-vous et choisissez l’heure de vos rappels, la veille et le jour même.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.8-5.3a8.5 8.5 0 1 1 16.2-4.2Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg></span><dt data-t="p5">Symptômes</dt><dd data-t="p5d">Décrivez ce que vous ressentez. L’assistant vous indique quelle spécialité consulter et prépare un résumé pour le médecin. Il ne pose pas de diagnostic.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg></span><dt data-t="p6">Urgences</dt><dd data-t="p6d">Numéros d’urgence au Mali et en Côte d’Ivoire, proches à appeler, hôpitaux et pharmacies à proximité.</dd></div>
         </dl>
-        <div class="shots"></div>
+        <div class="shots" aria-label="Aperçus de Furakan"></div>
       </div>
     </section>
 
     <section id="medecins">
       <div class="in">
-        <h2 data-t="doc_h">Pour les médecins</h2>
-        <p class="lead" data-t="doc_lead">Quand un médecin cherche quelqu’un pour prendre sa garde, il appelle ses amis, puis il poste dans un groupe WhatsApp et il attend. Avec Furakan Dr, la demande arrive aux médecins de la ville qui se sont déclarés libres ce jour-là.</p>
-        <dl class="rows">
-          <div><dt data-t="d1">Remplacements</dt><dd data-t="d1d">Vous indiquez vos jours libres. Les numéros de téléphone sont échangés une fois que les deux médecins sont d’accord.</dd></div>
-          <div><dt data-t="d2">Cas cliniques</dt><dd data-t="d2d">Vous présentez un cas sans l’identité du patient et des confrères donnent leur avis.</dd></div>
-          <div><dt data-t="d3">Événements</dt><dd data-t="d3d">Vous annoncez un congrès ou une formation. L’application prépare l’affiche à partager.</dd></div>
-          <div><dt data-t="d4">Annuaire</dt><dd data-t="d4d">Vos patients retrouvent votre fiche même si vous changez de cabinet. Vous décidez si votre numéro est affiché.</dd></div>
+        <h2 data-t="doc_h">Furakan Dr</h2>
+        <p class="lead" data-t="doc_lead">Une application pour les médecins, distincte de celle des patients.</p>
+        <dl class="rows features doctor-features">
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h8m-4-3 4 3-4 3"/></svg></span><dt data-t="d1">Gardes et remplacements</dt><dd data-t="d1d">Vous cherchez un remplaçant pour une garde ? Envoyez votre demande aux médecins disponibles dans votre ville. Les numéros sont échangés après accord des deux médecins.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3l4 3v-3h9a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="M7 9h10M7 13h6"/></svg></span><dt data-t="d2">Avis entre confrères</dt><dd data-t="d2d">Présentez un cas à vos confrères sans révéler l’identité du patient.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 18-5v14L3 14V9Zm5 6 2 5H6l-2-6M2 11h1"/></svg></span><dt data-t="d3">Congrès et formations</dt><dd data-t="d3d">Annoncez un congrès ou une formation. Furakan prépare une affiche à partager.</dd></div>
+          <div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0m3-6h4m-4 4h4"/></svg></span><dt data-t="d4">Profil public</dt><dd data-t="d4d">Vos patients peuvent retrouver votre fiche même si vous changez de cabinet. Vous choisissez si votre numéro est visible.</dd></div>
         </dl>
-        <p class="after" data-t="doc_after">Furakan Dr est une application à part, pas encore sur Google Play. Pour l’essayer, <a href="mailto:support.furakan@donniya.in?subject=Furakan%20Dr">écrivez-nous</a> avec votre spécialité et votre ville.</p>
+        <div class="doctor-cta">
+          <p class="after" data-t="doc_after">Furakan Dr n’est pas encore sur Google Play. Pour l’essayer, écrivez-nous en précisant votre spécialité et votre ville.</p>
+          <a class="btn" href="mailto:support.furakan@donniya.in?subject=Furakan%20Dr" data-t="doc_cta">Essayer Furakan Dr</a>
+        </div>
       </div>
     </section>
 
     <section id="structures">
       <div class="in">
         <h2 data-t="org_h">Cliniques, laboratoires et ONG</h2>
-        <p class="lead" data-t="org">Vous avez votre propre espace dans Furakan Dr. Vous y indiquez gratuitement les examens que vous réalisez, et vous pouvez publier une offre d’emploi ou une campagne de dépistage. Nous contrôlons votre autorisation avant toute parution.</p>
+        <p class="lead" data-t="org">Indiquez gratuitement les examens que vous réalisez. Vous pouvez aussi publier une offre d’emploi ou une campagne de dépistage. Nous vérifions votre autorisation avant publication.</p>
+        <a class="btn btn-outline org-cta" href="mailto:support.furakan@donniya.in" data-t="org_cta">Contacter Furakan</a>
       </div>
     </section>
 
@@ -76,11 +104,11 @@
       <div class="in">
         <h2 data-t="faq_h">Questions fréquentes</h2>
         <div class="faq">
-          <details><summary data-t="q1">Comment contrôlez-vous les médecins ?</summary><p data-t="a1">Ils envoient leur numéro d’inscription à l’Ordre et un document qui le prouve. Quelqu’un de l’équipe l’examine, et le compte reste fermé en attendant. Ce contrôle ne juge pas la qualité des soins.</p></details>
-          <details><summary data-t="q2">Combien coûte l’application ?</summary><p data-t="a2">Rien pour les patients. Les médecins paient un abonnement annuel pour figurer dans l’annuaire, au même prix pour tous, et les structures paient certaines annonces. Les médecins sont classés par ordre alphabétique.</p></details>
-          <details><summary data-t="q3">Dans quels pays peut-on l’utiliser ?</summary><p data-t="a3">Les rappels, les examens et l’assistant fonctionnent partout. L’annuaire est prévu pour l’Afrique de l’Ouest francophone et ouvre pays par pays, à mesure que des médecins s’inscrivent.</p></details>
+          <details><summary data-t="q1">Comment les médecins sont-ils vérifiés ?</summary><p data-t="a1">Nous demandons aux médecins leur numéro d’inscription à l’Ordre et un justificatif. Nous vérifions le document avant d’activer leur compte. Ce contrôle ne garantit pas la qualité des soins.</p></details>
+          <details><summary data-t="q2">Combien coûte l’application ?</summary><p data-t="a2">L’application est gratuite pour les patients. Les médecins paient un abonnement annuel pour apparaître dans l’annuaire. Le tarif est le même pour tous et les fiches sont classées par ordre alphabétique. Certaines annonces des établissements sont payantes.</p></details>
+          <details><summary data-t="q3">Dans quels pays peut-on l’utiliser ?</summary><p data-t="a3">Les rappels, les fiches d’examens et l’assistant sont utilisables partout. L’annuaire s’ouvre progressivement dans les pays d’Afrique de l’Ouest francophone, à mesure que les médecins s’inscrivent.</p></details>
           <details><summary data-t="q4">Que deviennent mes informations de santé ?</summary><p data-t="a4">Vos médicaments, vos rappels et votre fiche d’urgence restent sur votre téléphone. Les messages à un médecin, la photo d’une ordonnance et ce que vous écrivez à l’assistant passent par notre serveur. La <a href="privacy.html">politique de confidentialité</a> donne la durée de conservation de chacun.</p></details>
-          <details><summary data-t="q5">J’ai un doute sur un médecin ou une annonce</summary><p data-t="a5">Écrivez à <a href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a> avec le nom affiché dans l’application. Nous pouvons suspendre un compte le temps de vérifier.</p></details>
+          <details><summary data-t="q5">Comment signaler un médecin ou une annonce ?</summary><p data-t="a5">Écrivez à <a href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a> avec le nom affiché dans l’application. Nous pouvons suspendre un compte le temps de vérifier.</p></details>
         </div>
       </div>
     </section>
@@ -88,8 +116,8 @@
     <section id="contact">
       <div class="in">
         <h2 data-t="con_h">Contact</h2>
-        <p class="lead" data-t="con">Pour une question, un problème dans l’application ou un partenariat :</p>
-        <p><a href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a></p>
+        <p class="lead" data-t="con">Pour toute question sur l’application ou pour nous proposer un partenariat, écrivez-nous.</p>
+        <p><a class="contact-link" href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a></p>
       </div>
     </section>
   </main>

@@ -1,214 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="page_title">Furakan - Know your health, better</title>
-
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Furakan, trouver un médecin et suivre son traitement</title>
+  <meta name="description" content="Application mobile gratuite : médecins dont l’inscription à l’Ordre est contrôlée, préparation aux examens, rappels de médicaments.">
+  <meta property="og:title" content="Furakan, trouver un médecin et suivre son traitement">
+  <meta property="og:description" content="Application mobile gratuite : médecins dont l’inscription à l’Ordre est contrôlée, préparation aux examens, rappels de médicaments.">
+  <meta property="og:image" content="https://furakan.donniya.in/assets/icone.png">
+  <link rel="icon" href="assets/icone.png">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <div class="container">
-      <nav class="nav">
-  <div class="logo">Furakan</div>
-
-  <ul class="nav-links">
-    <li><a href="#home" data-i18n="nav_home">Home</a></li>
-    <li><a href="#about" data-i18n="nav_about">About</a></li>
-    <li><a href="#features" data-i18n="nav_features">Features</a></li>
-    <li><a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a></li>
-    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-  </ul>
-
-  <!-- language buttons go here -->
-  <div class="lang-switch">
-    <button class="lang-btn" data-lang="en">EN</button>
-    <button class="lang-btn" data-lang="fr">FR</button>
-  </div>
-</nav>
-
+  <header class="head">
+    <div class="in">
+      <a class="logo" href="#haut"><img src="assets/icone.png" alt="" width="34" height="34">Furakan</a>
+      <nav aria-label="Menu">
+        <a href="#patients" data-t="nav_patients">Patients</a>
+        <a href="#medecins" data-t="nav_doctors">Médecins</a>
+        <a href="#questions" data-t="nav_questions">Questions</a>
+        <a href="#contact" data-t="nav_contact">Contact</a>
+      </nav>
+      <div class="lang"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="container">
-      <div class="hero-flex" style="display: flex; align-items: center;">
-        <div class="hero-content">
-          <h1 data-i18n="hero_title">Your health at <span>your fingertips</span></h1>
-          <p data-i18n="hero_sub">
-            Furakan is a Flutter-based teleconsultation app designed for Mali, connecting patients with healthcare providers through a simple, intuitive interface.
-          </p>
-          <a href="#features" class="btn" data-i18n="btn_explore">Explore Features</a>
-        </div>
-        <div>
-          <img src="https://cdn.pixabay.com/photo/2020/05/18/16/17/social-media-5187243_1280.png" alt="Furakan App" class="hero-image" />
-        </div>
+  <main id="haut">
+    <div class="hero">
+      <div class="in">
+        <h1 data-t="h1">Trouver un médecin, préparer un examen, suivre son traitement</h1>
+        <p data-t="sub">Furakan est une application mobile gratuite. Les médecins qui y figurent nous ont envoyé la preuve de leur inscription à l’Ordre.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.ari.furakanpt.furakan" data-t="get">Télécharger sur Google Play</a>
+        <small data-t="get_note">Il n’y a pas encore de version iPhone.</small>
       </div>
     </div>
-  </section>
 
-  <!-- Intro Section -->
-  <section id="about" class="intro">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="about_title">What is Furakan?</h2>
+    <section id="patients">
+      <div class="in">
+        <h2 data-t="pat_h">Pour les patients</h2>
+        <p class="lead" data-t="pat_lead">Vous n’avez pas de compte à créer et nous ne demandons pas votre nom.</p>
+        <dl class="rows">
+          <div><dt data-t="p1">Médecins</dt><dd data-t="p1d">Cherchez par pays, par ville ou par spécialité. Selon le médecin, vous pouvez l’appeler ou lui écrire depuis l’application.</dd></div>
+          <div><dt data-t="p2">Examens</dt><dd data-t="p2d">Glycémie à jeun, bilan lipidique, échographie : chaque fiche explique comment se préparer, puis indique des établissements où faire l’examen.</dd></div>
+          <div><dt data-t="p3">Médicaments</dt><dd data-t="p3d">Saisissez votre ordonnance ou prenez-la en photo. Le téléphone sonne à l’heure de la prise et l’application prévient quand la boîte est presque finie.</dd></div>
+          <div><dt data-t="p4">Rendez-vous</dt><dd data-t="p4d">Un rappel la veille et un autre avant de partir, aux heures que vous choisissez.</dd></div>
+          <div><dt data-t="p5">Symptômes</dt><dd data-t="p5d">L’assistant pose quelques questions, rédige un résumé à montrer au médecin et vous dit quelle spécialité consulter. Il ne pose pas de diagnostic.</dd></div>
+          <div><dt data-t="p6">Urgences</dt><dd data-t="p6d">Les numéros d’urgence du Mali et de la Côte d’Ivoire, les proches à appeler, les hôpitaux et les pharmacies à proximité.</dd></div>
+        </dl>
+        <div class="shots"></div>
       </div>
-      <div class="intro-content">
-        <p data-i18n="about_desc1">
-          Furakan is a comprehensive teleconsultation application that helps users identify health issues and connect with appropriate healthcare facilities. Starting with symptom selection, Furakan recommends medical specialties and helps users find and contact nearby health facilities through integration with the Healthsites API.
-        </p>
-        <p data-i18n="about_desc2">
-          Developed by A-Recreations/Arixy_Dev for Mali, Furakan aims to improve healthcare accessibility in regions where medical resources may be limited.
-        </p>
+    </section>
+
+    <section id="medecins">
+      <div class="in">
+        <h2 data-t="doc_h">Pour les médecins</h2>
+        <p class="lead" data-t="doc_lead">Quand un médecin cherche quelqu’un pour prendre sa garde, il appelle ses amis, puis il poste dans un groupe WhatsApp et il attend. Avec Furakan Dr, la demande arrive aux médecins de la ville qui se sont déclarés libres ce jour-là.</p>
+        <dl class="rows">
+          <div><dt data-t="d1">Remplacements</dt><dd data-t="d1d">Vous indiquez vos jours libres. Les numéros de téléphone sont échangés une fois que les deux médecins sont d’accord.</dd></div>
+          <div><dt data-t="d2">Cas cliniques</dt><dd data-t="d2d">Vous présentez un cas sans l’identité du patient et des confrères donnent leur avis.</dd></div>
+          <div><dt data-t="d3">Événements</dt><dd data-t="d3d">Vous annoncez un congrès ou une formation. L’application prépare l’affiche à partager.</dd></div>
+          <div><dt data-t="d4">Annuaire</dt><dd data-t="d4d">Vos patients retrouvent votre fiche même si vous changez de cabinet. Vous décidez si votre numéro est affiché.</dd></div>
+        </dl>
+        <p class="after" data-t="doc_after">Furakan Dr est une application à part, pas encore sur Google Play. Pour l’essayer, <a href="mailto:support.furakan@donniya.in?subject=Furakan%20Dr">écrivez-nous</a> avec votre spécialité et votre ville.</p>
       </div>
+    </section>
+
+    <section id="structures">
+      <div class="in">
+        <h2 data-t="org_h">Cliniques, laboratoires et ONG</h2>
+        <p class="lead" data-t="org">Vous avez votre propre espace dans Furakan Dr. Vous y indiquez gratuitement les examens que vous réalisez, et vous pouvez publier une offre d’emploi ou une campagne de dépistage. Nous contrôlons votre autorisation avant toute parution.</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="in">
+        <h2 data-t="faq_h">Questions fréquentes</h2>
+        <div class="faq">
+          <details><summary data-t="q1">Comment contrôlez-vous les médecins ?</summary><p data-t="a1">Ils envoient leur numéro d’inscription à l’Ordre et un document qui le prouve. Quelqu’un de l’équipe l’examine, et le compte reste fermé en attendant. Ce contrôle ne juge pas la qualité des soins.</p></details>
+          <details><summary data-t="q2">Combien coûte l’application ?</summary><p data-t="a2">Rien pour les patients. Les médecins paient un abonnement annuel pour figurer dans l’annuaire, au même prix pour tous, et les structures paient certaines annonces. Les médecins sont classés par ordre alphabétique.</p></details>
+          <details><summary data-t="q3">Dans quels pays peut-on l’utiliser ?</summary><p data-t="a3">Les rappels, les examens et l’assistant fonctionnent partout. L’annuaire est prévu pour l’Afrique de l’Ouest francophone et ouvre pays par pays, à mesure que des médecins s’inscrivent.</p></details>
+          <details><summary data-t="q4">Que deviennent mes informations de santé ?</summary><p data-t="a4">Vos médicaments, vos rappels et votre fiche d’urgence restent sur votre téléphone. Les messages à un médecin, la photo d’une ordonnance et ce que vous écrivez à l’assistant passent par notre serveur. La <a href="privacy.html">politique de confidentialité</a> donne la durée de conservation de chacun.</p></details>
+          <details><summary data-t="q5">J’ai un doute sur un médecin ou une annonce</summary><p data-t="a5">Écrivez à <a href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a> avec le nom affiché dans l’application. Nous pouvons suspendre un compte le temps de vérifier.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="in">
+        <h2 data-t="con_h">Contact</h2>
+        <p class="lead" data-t="con">Pour une question, un problème dans l’application ou un partenariat :</p>
+        <p><a href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="in">
+      <nav aria-label="Informations légales">
+        <a href="terms.html" data-t="f_terms">Conditions d’utilisation</a>
+        <a href="privacy.html" data-t="f_priv">Confidentialité</a>
+        <a href="supprimer-mes-donnees.html" data-t="f_del">Supprimer mes données</a>
+      </nav>
+      <p data-t="f_note">Furakan ne remplace ni une consultation ni les services d’urgence.</p>
+      <p>© 2026 A-Recreations</p>
     </div>
-  </section>
-
-  <!-- Features Section -->
-  <section id="features" class="features">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="features_title">Key Features</h2>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
-          <h3 data-i18n="feat_appt_title">Appointment Booking</h3>
-          <p data-i18n="feat_appt_desc">
-            Schedule appointments with healthcare providers directly through the app with just a few taps.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-stethoscope"></i></div>
-          <h3 data-i18n="feat_diag_title">Symptom Diagnosis</h3>
-          <p data-i18n="feat_diag_desc">
-            Intelligent symptom-based diagnosis engine to help identify possible health concerns.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-user-md"></i></div>
-          <h3 data-i18n="feat_rank_title">Specialty Ranking</h3>
-          <p data-i18n="feat_rank_desc">
-            Get recommendations on which medical specialties are most appropriate for your symptoms.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <h3 data-i18n="feat_lookup_title">Facility Lookup</h3>
-          <p data-i18n="feat_lookup_desc">
-            Live integration with Healthsites.io to find healthcare facilities near you.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
-          <h3 data-i18n="feat_contact_title">One-Tap Contact</h3>
-          <p data-i18n="feat_contact_desc">
-            Instantly call healthcare facilities or get directions with a single tap.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screenshots Section -->
-  <section id="screenshots" class="screenshots">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="screenshots_title">App Screenshots</h2>
-      </div>
-      <div class="screenshots-grid">
-        <div class="screenshot-item">
-          <img src="assets/homescreen.jpeg" alt="Hero Screen" />
-        </div>
-        <div class="screenshot-item">
-          <img src="assets/symptoms_screen.jpeg" alt="Symptom Diagnosis" />
-        </div>
-        <div class="screenshot-item">
-          <img src="assets/symptoms_results.jpeg" alt="Facility Map" />
-        </div>
-        <div class="screenshot-item">
-          <img src="assets/workup.jpeg" alt="Facility Details" />
-        </div>
-        <div class="screenshot-item">
-          <img src="assets/chatdoc.jpeg" alt="Facility Details" />
-        </div>
-        <div class="screenshot-item">
-          <img src="assets/user_profile.jpeg" alt="Facility Details" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Get Code Section -->
-  <section id="code" class="get-code">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="getcode_title">Download on Playstore</h2>
-      </div>
-      <div class="get-code-content">
-        <p data-i18n="getcode_desc">
-          Furakan is an innovative project. Now Available on the Playstore.
-        </p>
-        <a href="https://play.google.com/store/apps/details?id=com.ari.furakanpt.furakan" target="_blank" class="btn" data-i18n="btn_github">
-          View on PlayStore
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-i18n="contact_title">Contact Us</h2>
-      </div>
-      <div class="contact-content">
-        <p data-i18n="contact_desc">
-          Have questions about Furakan or interested in collaborating? Get in touch with the development team.
-        </p>
-        <p>
-          <i class="fas fa-envelope"></i>
-          <a href="mailto:support.furakan@donniya.in">support.furakan@donniya.in</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-  <div class="container">
-    <div class="social-icons">
-      <a href="#"><i class="fab fa-facebook-f"></i></a>
-      <a href="#"><i class="fab fa-twitter"></i></a>
-      <a href="https://github.com/Autumniya/furakan-teleconsultation/tree/main"><i class="fab fa-github"></i></a>
-    </div>
-
-    <p data-i18n="footer_copy">
-      &copy; 2025 Furakan by Khadidjathe dite Binta Traore All rights reserved.
-    </p>
-
-    <div class="footer-links">
-      <a href="terms.html" data-i18n="footer_terms">Terms &amp; Conditions</a>
-      <span>·</span>
-      <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
-    </div>
-  </div>
- </footer>
-
-  <script src="js/main.js"></script>
-  <script src="js/i18n.js"></script>
-  <!-- remember to load your i18n.js after main.js -->
+  </footer>
+  <script src="js/site.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Keeps the screens of the web app on the phone, so that it opens without a
 // connection. What comes from the server is never kept on the phone.
-const VERSION = 'furakan-pro-1';
+const VERSION = 'furakan-pro-2';
 const SHELL = ['./', '../app/app.css', 'pro.css', 'pro.js', 'manifest.webmanifest', 'icon-192.png',
   '../fonts/poppins-latin-400-normal.woff2', '../fonts/poppins-latin-600-normal.woff2'];
 

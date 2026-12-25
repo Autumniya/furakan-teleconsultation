@@ -373,6 +373,15 @@ function replacements() {
           ['Accepter ce remplacement ?', 'Le médecin qui a fait la demande sera prévenu et verra votre numéro.', 'Accepter']), 'full'),
         request.accepted_by_me && Number(request.status) === 1 && button('Me désister', () => run('withdrawReplacementAcceptance', request,
           ['Vous désister ?', 'Le médecin qui a fait la demande sera prévenu et la demande sera de nouveau ouverte.', 'Me désister'])),
+        !request.is_mine && open && h('button', { type: 'button', class: 'link', onclick: async () => {
+          if (!await confirmSheet('Signaler cette demande ?', 'L’équipe Furakan est prévenue. À faire pour une demande fausse, abusive ou qui n’est pas un remplacement.', 'Signaler')) return;
+          try {
+            await api('reportReplacementRequest', { request_id: request.id });
+            fill(message, h('p', { class: 'done' }, 'Signalement envoyé. Merci.'));
+          } catch (error) {
+            fill(message, h('p', { class: 'error' }, said(error)));
+          }
+        } }, 'Signaler'),
         request.is_mine && open && button('Annuler la demande', () => run('cancelReplacementRequest', request,
           ['Annuler cette demande ?', 'Elle ne sera plus proposée aux autres médecins.', 'Annuler la demande']))));
   }

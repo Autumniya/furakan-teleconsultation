@@ -13,6 +13,7 @@ const ALLOWED = new Set([
   'acceptReplacementRequest',
   'withdrawReplacementAcceptance',
   'cancelReplacementRequest',
+  'reportReplacementRequest',
   'fetchPatientConversations',
   'fetchPatientConversation',
   'replyToPatient',

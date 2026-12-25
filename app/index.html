@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Furakan</title>
+  <meta name="description" content="Trouver un médecin dont l’inscription à l’Ordre est contrôlée, un examen ou un lieu de soins.">
+  <meta name="theme-color" content="#075B5D">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Furakan">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icon-192.png" alt="" width="32" height="32">
+    <h1 id="title">Furakan</h1>
+    <button type="button" id="install" hidden>Installer</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Rubriques">
+    <a href="#medecins" data-tab="medecins">Médecins</a>
+    <a href="#lieux" data-tab="lieux">Lieux</a>
+    <a href="#examens" data-tab="examens">Examens</a>
+    <a href="#annonces" data-tab="annonces">Annonces</a>
+    <a href="#urgence" data-tab="urgence" class="red">Urgence</a>
+  </nav>
+
+  <dialog id="sheet"></dialog>
+  <noscript><p class="empty">Activez JavaScript pour utiliser Furakan.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

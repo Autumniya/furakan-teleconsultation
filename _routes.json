@@ -1,5 +1,16 @@
 {
   "version": 1,
-  "include": ["/dr/*", "/annonce/*", "/publier", "/publier/*", "/structures", "/structures/", "/paiement/*", "/termsOfUse", "/privacypolicy"],
+  "include": [
+    "/dr/*",
+    "/annonce/*",
+    "/publier",
+    "/publier/*",
+    "/structures",
+    "/structures/",
+    "/paiement/*",
+    "/termsOfUse",
+    "/privacypolicy",
+    "/app/api/*"
+  ],
   "exclude": []
 }

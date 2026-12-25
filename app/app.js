@@ -70,6 +70,7 @@ async function api(name, body) {
     body: fields,
   });
   const json = await reply.json();
+  lastCode = json && json.status !== true && json.code ? json.code : null;
   if (!json || json.status !== true) throw new Error((json && json.message) || '');
   return json.data;
 }
@@ -90,7 +91,11 @@ function shortDate(iso) {
 }
 
 const empty = (text) => h('p', { class: 'empty' }, text);
-const NO_NETWORK = 'La liste n’a pas pu être chargée. Vérifiez la connexion, puis réessayez.';
+// The code the site gave with its last refusal (1: a Cloudflare variable is
+// missing, 2: wrong server address, 3: server unreachable), shown to help.
+let lastCode = null;
+const noNetwork = () => 'La liste n’a pas pu être chargée. Vérifiez la connexion, puis réessayez.'
+  + (lastCode ? ` (Code ${lastCode})` : '');
 
 let turn = 0;
 
@@ -187,7 +192,7 @@ function doctors() {
   function drawList(failed) {
     fill(list, 
       items.map(card),
-      items.length === 0 && empty(failed ? NO_NETWORK
+      items.length === 0 && empty(failed ? noNetwork()
         : (finished ? 'Aucun médecin ne correspond. Changez un filtre.' : 'Chargement…')),
       items.length > 0 && !finished && h('button', { type: 'button', class: 'act more', onclick: () => fetchPage(false) }, 'Voir plus de médecins'),
     );
@@ -316,7 +321,7 @@ function places() {
 
   function draw() {
     if (all == null) {
-      fill(body, empty(failed ? NO_NETWORK : 'Chargement…'));
+      fill(body, empty(failed ? noNetwork() : 'Chargement…'));
       return;
     }
     const countries = new Map(all.filter((p) => p.country).map((p) => [p.country, p.country_name]));
@@ -375,7 +380,7 @@ function exams() {
 
   function draw() {
     if (all == null) {
-      fill(body, empty(failed ? NO_NETWORK : 'Chargement…'));
+      fill(body, empty(failed ? noNetwork() : 'Chargement…'));
       return;
     }
     const wanted = fold(query.trim());
@@ -431,7 +436,7 @@ function announcements() {
 
   view.append(body);
   load('announcements_' + country, 'fetchAnnouncements', { country, count: 30 }, (items) => {
-    fill(body, (items == null ? [empty(NO_NETWORK)]
+    fill(body, (items == null ? [empty(noNetwork())]
       : (items.length === 0 ? [empty('Aucune annonce santé pour le moment.')] : items.map(card))));
   });
 }

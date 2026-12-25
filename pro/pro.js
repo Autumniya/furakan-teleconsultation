@@ -176,13 +176,18 @@ async function api(name, body, withToken) {
     throw new Refused((json && json.message) || 'Session expirée. Reconnectez-vous.');
   }
   if (!json || json.status !== true) {
-    if (json && json.code != null && reply.status >= 500) throw new Error('down');
+    if (json && json.code != null && reply.status >= 500) {
+      // 1: a Cloudflare variable is missing, 2: wrong server address, 3: server unreachable.
+      lastCode = json.code;
+      throw new Error('down');
+    }
     throw new Refused((json && json.message) || 'La demande a été refusée.');
   }
   return json.data;
 }
 
-const said = (error) => (error instanceof Refused ? error.message : NO_NETWORK);
+let lastCode = null;
+const said = (error) => (error instanceof Refused ? error.message : NO_NETWORK + (lastCode ? ` (Code ${lastCode})` : ''));
 
 function signOut() {
   session = null;
@@ -224,7 +229,7 @@ function signIn() {
       } catch (error) {
         say(error instanceof Refused
           ? 'Aucun compte médecin pour cette adresse. Créez votre compte dans l’application Furakan Dr.'
-          : NO_NETWORK);
+          : said(error));
         return;
       }
       session = {

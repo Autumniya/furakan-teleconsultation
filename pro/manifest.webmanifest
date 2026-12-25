@@ -1,0 +1,25 @@
+{
+  "name": "Furakan Dr",
+  "short_name": "Furakan Dr",
+  "description": "Annonces, remplacements et messages de patients pour les médecins.",
+  "lang": "fr",
+  "start_url": "/pro/",
+  "scope": "/pro/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#075B5D",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Furakan Dr</title>
+  <meta name="description" content="Furakan Dr pour les médecins : annonces, remplacements et messages de patients.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#075B5D">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Furakan Dr">
+  <link rel="stylesheet" href="../app/app.css">
+  <link rel="stylesheet" href="pro.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icon-192.png" alt="" width="32" height="32">
+    <h1 id="title">Furakan Dr</h1>
+    <button type="button" id="install" hidden>Installer</button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" id="tabs" aria-label="Rubriques" hidden>
+    <a href="#annonces" data-tab="annonces">Annonces</a>
+    <a href="#remplacements" data-tab="remplacements">Remplacements</a>
+    <a href="#patients" data-tab="patients">Patients</a>
+    <a href="#profil" data-tab="profil">Profil</a>
+  </nav>
+
+  <dialog id="sheet"></dialog>
+  <noscript><p class="empty">Activez JavaScript pour utiliser Furakan Dr.</p></noscript>
+  <script src="pro.js" defer></script>
+</body>
+</html>

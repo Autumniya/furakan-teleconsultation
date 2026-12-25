@@ -1,7 +1,7 @@
 // Keeps the screens of the web app on the phone, so that it opens without a
 // connection. What comes from the server is never kept here: the app keeps
 // its own last copy of each list.
-const VERSION = 'furakan-app-2';
+const VERSION = 'furakan-app-3';
 const SHELL = ['./', 'app.css', 'app.js', 'manifest.webmanifest', 'icon-192.png',
   '../fonts/poppins-latin-400-normal.woff2', '../fonts/poppins-latin-600-normal.woff2'];
 

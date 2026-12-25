@@ -363,9 +363,9 @@ function exams() {
   let query = '';
 
   function row(exam) {
-    const count = exam.facilities === 0 ? 'Pas encore de lieu inscrit' : (exam.facilities === 1 ? '1 lieu' : `${exam.facilities} lieux`);
+    const count = exam.facilities === 0 ? '' : (exam.facilities === 1 ? '1 lieu' : `${exam.facilities} lieux`);
     return h('details', { class: 'card' },
-      h('summary', null, exam.name, h('span', { class: 'sub' }, exam.preparation ? count + ' · Comment se préparer' : count)),
+      h('summary', null, exam.name, h('span', { class: 'sub' }, [count, exam.preparation && 'Comment se préparer'].filter(Boolean).join(' · '))),
       h('p', { class: 'text' }, exam.preparation || 'La préparation de cet examen n’est pas encore publiée. Demandez au lieu qui le fait.'),
       exam.facilities > 0 && h('div', { class: 'acts' }, h('button', {
         type: 'button', class: 'act full',

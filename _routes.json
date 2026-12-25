@@ -10,7 +10,8 @@
     "/paiement/*",
     "/termsOfUse",
     "/privacypolicy",
-    "/app/api/*"
+    "/app/api/*",
+    "/pro/api/*"
   ],
   "exclude": []
 }

@@ -33,7 +33,7 @@ const en = {
   p6: "Emergencies",
   p6d: "Emergency numbers in Mali and Côte d’Ivoire, emergency contacts, nearby hospitals and pharmacies.",
   doc_h: "Furakan Dr",
-  doc_lead: "A separate app, only for doctors whose medical council registration has been checked. It is free for them.",
+  doc_lead: "A space for doctors, by doctors. Free for them.",
   d1: "Shift cover",
   d1d: "Need someone to cover a shift? Send a request to available doctors in your city. Phone numbers are shared when both doctors agree.",
   d2: "Second opinions",
@@ -60,59 +60,49 @@ const en = {
   q5: "How can I report a doctor or announcement?",
   a5: "Write to <a href=\"mailto:support.furakan@donniya.in\">support.furakan@donniya.in</a> with the name shown in the app. We can suspend an account while we check.",
   m_nav_use: "Day to day",
-  m_nav_trust: "Verification",
-  m_nav_price: "Who pays what",
+  m_nav_trust: "Why",
+  m_nav_price: "Pricing",
   m_nav_access: "Access",
-  m_eyebrow: "Furakan Dr · for doctors",
-  m_h1: "A space for doctors only, each one verified",
-  m_sub: "Cover to find for Saturday, a case to put to someone, a post with an NGO, a conference poster: today all of this goes through groups where you can’t always tell who is reading. Furakan Dr brings it together among colleagues whose medical council registration has been checked.",
+  m_eyebrow: "Furakan Dr",
+  m_h1: "A space for doctors, by doctors",
+  m_sub: "We know what it is to look for cover on a Friday evening, to hesitate over a case with no colleague to call, to hear of a post once it has been filled. Furakan Dr was born from that.",
   m_cta: "Request access",
   m_cta2: "I already have an account",
   m_note: "Free for doctors.",
   m_in1: "Shift cover",
-  m_in1d: "Requests from colleagues in your city",
+  m_in1d: "Between colleagues in the same city",
   m_in2: "Opinions between colleagues",
   m_in2d: "In writing, without the patient’s identity",
   m_in3: "Job offers",
-  m_in3d: "Posted by verified organisations",
+  m_in3d: "Clinics, NGOs, health projects",
   m_in4: "Conferences and training",
-  m_in4d: "A poster with a QR code, ready to share",
-  m_use_h: "Four situations you know",
-  m_today: "Today",
-  m_with: "With Furakan Dr",
-  m_c1: "You need someone to cover a shift",
-  m_c1a: "You call your friends, then your friends’ friends. When nobody is free, the request goes into a group and you wait.",
-  m_c1b: "Your request reaches the verified doctors in your city who said they are available, including those whose number you don’t have. Numbers are only exchanged once both agree. It’s free.",
-  m_c2: "You are looking for a post",
-  m_c2a: "Doctor posts rarely go through job sites. NGO posts are spread over several sites and close fast. The rest travels by word of mouth.",
-  m_c2b: "Organisations post their offers directly to doctors. Each one is checked before its first announcement, and you can report one that looks doubtful.",
-  m_c3: "You are unsure about a case",
-  m_c3a: "The specialist is hours away by road, and you don’t always have the number of a colleague in that specialty.",
-  m_c3b: "Describe the case in writing, without the patient’s identity. Verified colleagues can answer, including specialists from the region who practise abroad.",
-  m_c4: "You are organising a conference, a CME session, a staff meeting",
-  m_c4a: "The poster goes out to the groups, then disappears under the next day’s messages.",
-  m_c4b: "Announce it for free. Furakan prepares the poster with a QR code that leads back to the event page, and your colleagues find it again in the app.",
-  m_profile: "<strong>And your patients?</strong> If you wish, a profile in the Furakan app directory: your patients find you again when you change your place of practice, and can write to you without having your number.",
-  m_trust_h: "Who gets in, and how",
+  m_in4d: "Everything coming up, in one place",
+  m_use_h: "What you will do there",
+  m_c1: "Find cover without spending your evening on it",
+  m_c1b: "You give the day and the place. The request reaches colleagues in your city who are free, even those whose number you don’t have. As soon as one accepts, you call each other.",
+  m_c2: "See posts before they are filled",
+  m_c2b: "Offers from clinics, NGOs and health projects come straight to you. No need to know someone who knows someone.",
+  m_c3: "Ask for an opinion without disturbing anyone",
+  m_c3b: "Unsure about a case? Write it as you would say it to a senior in the corridor, without the patient’s name. Colleagues in the specialty answer when they are free, including those who practise far from here.",
+  m_c4: "Never miss a conference or a CME session",
+  m_c4b: "Conferences, CME sessions and training are gathered in one place. And if you are the organiser, the poster is ready in two minutes, with its QR code.",
+  m_profile: "<strong>And your patients?</strong> If you wish, they find you again in the Furakan app when you change your place of practice, and can write to you without having your number.",
+  m_trust_h: "Why Furakan Dr",
   m_trust: "In the region, people practising without a degree are found every year in practices and clinics. A doctors’ network is only worth something if you know who is in it.",
-  m_t1: "Every doctor",
-  m_t1d: "Medical council registration number and supporting document, checked before the account opens. The document is deleted 30 days after verification.",
-  m_t2: "Every organisation",
-  m_t2d: "Checked before its first announcement. In the app, its announcements are marked “verified”.",
-  m_t3: "After entry",
-  m_t3d: "A Report button on announcements and cover requests. An account can be suspended while we check.",
-  m_countries_h: "Medical council registrations accepted",
-  m_countries: "Doctors from these countries who live elsewhere can register and give opinions. Our check does not replace the medical council’s and does not guarantee the quality of care.",
+  m_t1: "Made by a doctor",
+  m_t1d: "Furakan Dr was imagined in Bamako by a doctor who has covered shifts, and has looked for cover too. Every screen comes from something lived, not from a desk.",
+  m_t2: "Among ourselves",
+  m_t2d: "Only doctors get in: medical council registration is checked when the account opens. You can simply talk shop.",
+  m_t3: "Free for you",
+  m_t3d: "Looking for cover, asking for an opinion, announcing an event: none of it costs anything. And your data is not sold.",
+  m_countries_h: "For doctors across the region",
+  m_countries: "And for those from these countries who practise elsewhere: they can register and give opinions.",
   m_price_h: "Who pays what",
-  m_price: "Organisations fund Furakan Dr, not doctors.",
+  m_price: "Furakan Dr is funded by the organisations that post offers, not by you.",
   m_p1: "Free for you",
   m_p1d: "Joining, reading offers, asking for or accepting cover, asking for or giving an opinion, announcing a professional event.",
-  m_p2: "Paid by whoever posts",
-  m_p2d: "A job offer, a commercial training course, the presentation of a care facility.",
   m_p3: "Optional",
   m_p3d: "Your profile in the patient directory, by yearly subscription. The price is the same for everyone and the order is alphabetical: nobody pays to appear ahead of a colleague.",
-  m_p4: "Never",
-  m_p4d: "Your data is not sold and is not used for targeted advertising. The <a href=\"privacy.html\">privacy policy</a> gives the details.",
   m_founding: "<strong>Founding doctors.</strong> The first 50 verified doctors appear in the patient directory free of charge for six months.",
   m_access_h: "Request access",
   m_access: "Furakan Dr is coming to Google Play. Until then, email us with your specialty, your city and the country where you practise: we will give you access to the app.",
@@ -121,7 +111,6 @@ const en = {
   m_f1d: "On your public profile, patients only see it if you decide so. For shift cover, it is only exchanged once both doctors agree.",
   m_f2: "And on iPhone?",
   m_f2d: "A web version lets you follow announcements, cover requests and messages from your patients. Sign-up is done in the Android app.",
-  m_origin: "Furakan Dr was thought up in Bamako by a doctor who has covered shifts, and has looked for cover too.",
   m_home: "Home",
   con_h: "Contact",
   con: "Email us if you have a question about the app or would like to work with us.",
@@ -160,3 +149,32 @@ const shots = document.querySelector('.shots');
     shots.append(img);
   }
 })();
+
+// Sections come in as the reader reaches them, and on a phone the main
+// action follows once the top of the page is out of view.
+if (document.body.classList.contains('home') && 'IntersectionObserver' in window) {
+  const groups = ['.features > div', '.cases article', '.checks > div', '.rows > div', '.faq details', '.chips li'];
+  const single = ['section h2', 'section .lead', '.doctor-cta', '.org-cta', '.aside', '.founding', '.countries-h', '.contact-link', '#acces .hero-actions'];
+  const items = [];
+  groups.forEach((g) => document.querySelectorAll(g).forEach((el) => {
+    el.style.setProperty('--i', [...el.parentElement.children].indexOf(el) % 6);
+    items.push(el);
+  }));
+  single.forEach((s) => document.querySelectorAll(s).forEach((el) => items.push(el)));
+  document.documentElement.classList.add('js');
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('seen');
+    seen.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => { el.classList.add('reveal'); seen.observe(el); });
+
+  const bar = document.querySelector('.bar');
+  if (bar) {
+    const state = { hero: true, end: false };
+    const set = () => bar.classList.toggle('on', !state.hero && !state.end);
+    const watch = (el, key) => el && new IntersectionObserver(([e]) => { state[key] = e.isIntersecting; set(); }).observe(el);
+    watch(document.querySelector('.hero'), 'hero');
+    watch(document.querySelector('#acces') || document.querySelector('.foot'), 'end');
+  }
+}

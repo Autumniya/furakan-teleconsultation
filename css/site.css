@@ -293,3 +293,6 @@ a.audience:hover .arrow { transform: translateX(5px); }
 }
 .cases article > p { color: var(--soft); font-size: 15px; }
 .doc #pourquoi { background: #f6f8fb; }
+.home #medecins .btn-outline { background: transparent; color: #315b88; }
+.home #medecins .btn-outline:hover { background: #315b88; color: #fff; }
+.doctor-cta { justify-content: flex-end; }

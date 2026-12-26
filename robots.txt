@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /app/api/
 Disallow: /paiement/
 Disallow: /thankyou
+
+Sitemap: https://furakan.donniya.in/sitemap.xml

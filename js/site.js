@@ -90,7 +90,7 @@ const en = {
   m_trust_h: "Why Furakan Dr",
   m_trust: "In the region, people practising without a degree are found every year in practices and clinics. A doctors’ network is only worth something if you know who is in it.",
   m_t1: "Made by a doctor",
-  m_t1d: "Furakan Dr was imagined in Bamako by a doctor who has covered shifts, and has looked for cover too. Every screen comes from something lived, not from a desk.",
+  m_t1d: "Every screen comes from something lived, not from a desk.",
   m_t2: "Among ourselves",
   m_t2d: "Only doctors get in: medical council registration is checked when the account opens. You can simply talk shop.",
   m_t3: "Free for you",

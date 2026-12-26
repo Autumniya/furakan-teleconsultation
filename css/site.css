@@ -175,3 +175,48 @@ details p { margin-bottom: 18px; }
   .home .features > div { padding-block: 14px; }
   .home .doctor-cta .btn { width: 100%; }
 }
+
+/* Doctors' page (medecins.html). Same system, the blue of Furakan Dr. */
+.doc .hero { background: #f6f8fb; }
+.doc h1, .doc h2 { color: #294d73; }
+.doc .btn { background: #315b88; border-color: #315b88; }
+.doc .btn:hover { background: #234667; }
+.doc .btn-outline { background: transparent; color: #315b88; }
+.doc .btn-outline:hover { background: #315b88; color: #fff; }
+.doc .feature-icon { color: #315b88; background: #edf3f9; }
+.doc .hero .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: #315b88; letter-spacing: .02em; }
+.doc .hero .hero-copy > p:not(.eyebrow) { max-width: 52ch; }
+.doc .inside .audience { grid-template-columns: 48px minmax(0,1fr); }
+.doc .inside .audience:hover { background: none; }
+.doc .inside .audience:hover strong { color: var(--navy); }
+.cases { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 28px; }
+.cases article { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: #fff; }
+.cases h3 { font-size: 18px; color: #294d73; margin-bottom: 14px; }
+.cases p { margin: 0; max-width: none; font-size: 14px; line-height: 1.7; }
+.cases p > span:first-child { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.cases .today { color: var(--soft); padding-bottom: 14px; }
+.cases .today > span:first-child { color: #7b8a91; }
+.cases .with { border-top: 1px solid var(--line); padding-top: 14px; color: var(--ink); }
+.cases .with > span:first-child { color: #315b88; }
+.doc .aside { margin: 24px 0 0; max-width: 78ch; padding: 18px 22px; background: #f6f8fb; border-radius: 14px; font-size: 14px; }
+.checks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin: 28px 0 0; }
+.checks > div { border-top: 3px solid #315b88; padding-top: 14px; }
+.checks dt { font-weight: 600; color: var(--navy); font-size: 16px; }
+.checks dd { margin: 6px 0 0; color: var(--soft); font-size: 14px; line-height: 1.7; }
+.countries-h { margin: 34px 0 10px; font-weight: 600; color: var(--navy); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 13px; background: #fff; }
+.doc .fine { margin: 14px 0 0; font-size: 13px; color: var(--soft); max-width: 78ch; }
+.doc .rows dd { color: var(--soft); font-size: 14px; }
+.doc .rows > div:last-child { border-bottom: 1px solid var(--line); }
+.doc .founding { margin: 24px 0 0; padding: 16px 22px; border-left: 3px solid #315b88; background: #f6f8fb; font-size: 14px; max-width: 78ch; }
+.doc #situations, .doc #prix { background: #fff; }
+.doc #confiance, .doc #acces { background: #f6f8fb; }
+.doc #acces .hero-actions { margin-top: 20px; }
+.doc .rows.small { margin-top: 34px; max-width: 860px; }
+.doc .origin { margin-top: 22px; }
+.doctor-cta .doctor-links { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+@media (max-width: 760px) {
+  .cases, .checks { grid-template-columns: 1fr; }
+  .cases article { padding: 20px; }
+}

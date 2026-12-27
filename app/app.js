@@ -311,6 +311,7 @@ function places() {
       h('p', { class: 'sub' }, [place.kind, where].filter(Boolean).join(' · ')),
       place.address && h('p', null, place.address),
       place.hours && h('p', null, place.hours),
+      place.confirmed === false && h('p', { class: 'sub' }, 'Informations publiques, non confirmées par ce lieu. Appelez avant de vous déplacer.'),
       line('Services', place.services),
       line('Examens', place.exams),
       h('div', { class: 'acts' },

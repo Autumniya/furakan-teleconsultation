@@ -106,6 +106,16 @@ function followerKey() {
   return key;
 }
 
+const isAndroid = /android/i.test(navigator.userAgent);
+
+/**
+ * Opens a doctor in the Android app, or the store when it is not installed.
+ * The link carries this browser's key, so the app follows the same doctors:
+ * what was followed here is not lost on the way.
+ */
+const openInApp = (number) => 'intent://dr/' + encodeURIComponent(number) + '?k=' + followerKey()
+  + '#Intent;scheme=furakan;package=com.ari.furakanpt.furakan;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+
 const initialsOf = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
 
 const empty = (text) => h('p', { class: 'empty' }, text);
@@ -214,9 +224,12 @@ function doctors() {
       fill(followedBox);
       return;
     }
+    const first = followed.find((doctor) => doctor.doctor_number);
     fill(followedBox,
       h('p', { class: 'group' }, 'Mes médecins'),
       followed.map(card),
+      isAndroid && first && h('p', null,
+        h('a', { class: 'link', href: openInApp(first.doctor_number) }, 'Retrouver mes médecins dans l’application')),
       h('p', { class: 'group' }, 'Tous les médecins'));
   }
 
@@ -323,10 +336,10 @@ function doctorPage(number) {
       justFollowed && h('div', { class: 'card keep' },
         h('h2', null, 'Vous suivez Dr ' + doctor.name),
         h('p', { class: 'sub' }, 'Ce médecin reste dans « Mes médecins », en haut de la liste, sur ce téléphone et dans ce navigateur.'),
-        isIos
-          ? h('p', { class: 'sub' }, 'Pour le retrouver d’un geste, ajoutez Furakan à l’écran d’accueil avec le bouton Installer.')
-          : h('p', { class: 'sub' }, 'Dans l’application Furakan, vous pouvez aussi lui écrire et noter vos rendez-vous.'),
-        !isIos && h('div', { class: 'acts' }, act('Télécharger l’application', PLAY, { class: 'act full', target: '_blank', rel: 'noopener' }))),
+        isAndroid
+          ? h('p', { class: 'sub' }, 'Dans l’application Furakan, vous pouvez aussi lui écrire et noter vos rendez-vous. Vos médecins suivis ici vous y suivent : après l’installation, revenez sur cette page et touchez de nouveau ce bouton.')
+          : h('p', { class: 'sub' }, 'Pour le retrouver d’un geste, ajoutez Furakan à l’écran d’accueil avec le bouton Installer.'),
+        isAndroid && h('div', { class: 'acts' }, act('Ouvrir dans l’application', openInApp(number), { class: 'act full' }))),
       (doctor.clinic_name || place || doctor.public_hours) && h('article', { class: 'card' },
         h('h2', null, 'Consultation'),
         fact('Lieu', doctor.clinic_name),

@@ -6,6 +6,10 @@
 const ALLOWED = new Set([
   'fetchDirectory',
   'fetchDirectoryFilters',
+  // A doctor's page and following, under a random key made by the browser.
+  'fetchDirectoryDoctor',
+  'followDoctor',
+  'fetchFollowedDoctors',
   'trackDirectoryContact',
   'fetchFacilities',
   'trackFacilityContact',

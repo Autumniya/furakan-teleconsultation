@@ -14,4 +14,6 @@ seen=null; r=await call('fetchFacilities',E,'POST','x'.repeat(3000)); assert(r.s
 if(mod.onRequest){seen=null; r=await call('fetchFacilities',E,'GET'); assert(r.status>=400&&seen===null,'GET');}
 globalThis.fetch=async()=>{throw new Error('down')}; r=await call('fetchFacilities',E); j=await r.json(); assert.equal(j.code,3);
 const txt=JSON.stringify(j); assert(!txt.includes('srv.example'));
+seen=null; globalThis.fetch=async(u,o)=>{seen={u:String(u),o}; return new Response('{"status":true,"data":{}}',{status:200})};
+for (const name of ['fetchDirectoryDoctor','followDoctor','fetchFollowedDoctors']) { r=await call(name,E); assert.equal(r.status,200,name); assert.equal(seen.u,'https://srv.example/api/user/'+name); }
 console.log('function ok');

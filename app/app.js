@@ -2,6 +2,7 @@
 // Furakan for patients, in a browser: doctors, places and exams, health
 // announcements, emergency numbers. Installable on Android and iPhone.
 // Nothing about the patient is sent: no account, no name, no position.
+// Following a doctor only sends a random key made on this phone.
 
 const view = document.getElementById('view');
 const PLAY = 'https://play.google.com/store/apps/details?id=com.ari.furakanpt.furakan';
@@ -90,6 +91,23 @@ function shortDate(iso) {
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 }
 
+/**
+ * The random key under which this phone follows doctors. It says nothing
+ * about the person; it only lets the server give the list back.
+ */
+function followerKey() {
+  let key = store.get('follower', '');
+  if (typeof key !== 'string' || key.length < 16) {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    key = 'web' + [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    store.set('follower', key);
+  }
+  return key;
+}
+
+const initialsOf = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+
 const empty = (text) => h('p', { class: 'empty' }, text);
 // The code the site gave with its last refusal (1: a Cloudflare variable is
 // missing, 2: wrong server address, 3: server unreachable), shown to help.
@@ -171,7 +189,7 @@ function doctors() {
 
   function card(doctor) {
     const place = [doctor.city, names[doctor.country]].filter(Boolean).join(', ');
-    const initials = String(doctor.name || '?').trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+    const initials = initialsOf(doctor.name);
     const contact = () => track('trackDirectoryContact', { doctor_id: doctor.id });
     return h('article', { class: 'card' },
       h('div', { class: 'who' },
@@ -186,7 +204,20 @@ function doctors() {
       h('div', { class: 'acts' },
         doctor.public_phone && act('Appeler', tel(doctor.public_phone), { onclick: contact }),
         doctor.public_phone && act('WhatsApp', whatsapp(doctor.public_phone), { onclick: contact, target: '_blank', rel: 'noopener' }),
-        webLink(doctor.profile_url) && act('Voir la fiche', doctor.profile_url)));
+        doctor.doctor_number && act('Voir la fiche', '#dr=' + encodeURIComponent(doctor.doctor_number))));
+  }
+
+  /** The doctors this phone follows, above the directory. */
+  const followedBox = h('div');
+  function drawFollowed(followed) {
+    if (!followed || followed.length === 0) {
+      fill(followedBox);
+      return;
+    }
+    fill(followedBox,
+      h('p', { class: 'group' }, 'Mes médecins'),
+      followed.map(card),
+      h('p', { class: 'group' }, 'Tous les médecins'));
   }
 
   function drawList(failed) {
@@ -234,11 +265,84 @@ function doctors() {
     }),
     filters,
     h('p', { class: 'count' }, 'L’inscription de chaque médecin à l’Ordre est contrôlée par Furakan.'),
+    followedBox,
     list,
     !isIos && h('p', { class: 'note' }, 'Rappels de médicaments et assistant : ',
       h('a', { href: PLAY, target: '_blank', rel: 'noopener' }, 'application Furakan pour Android'), '.'),
   );
   start();
+  if (store.get('follows', false)) {
+    load('followed', 'fetchFollowedDoctors', { follower_key: followerKey() }, drawFollowed);
+  }
+}
+
+// ------------------------------------------------------- one doctor
+
+/**
+ * A doctor's page, reached from the directory, a shared link or a printed
+ * code (#dr=NUMBER). The patient follows the doctor here, then is told how
+ * to keep that doctor at hand.
+ */
+function doctorPage(number) {
+  const mine = turn;
+  const body = h('div', null, empty('Chargement…'));
+  view.append(h('p', null, h('a', { class: 'link back', href: '#medecins' }, '‹ Tous les médecins')), body);
+
+  function draw(doctor, justFollowed) {
+    const place = [doctor.clinic_address, doctor.city].filter(Boolean).join(', ');
+    const contact = () => track('trackDirectoryContact', { doctor_id: doctor.id });
+    const follow = h('button', { type: 'button', class: 'act' + (doctor.is_following ? '' : ' full') },
+      doctor.is_following ? 'Suivi ✓' : 'Suivre ce médecin');
+    follow.addEventListener('click', async () => {
+      follow.disabled = true;
+      const wanted = !doctor.is_following;
+      try {
+        await api('followDoctor', { doctor_id: doctor.id, follower_key: followerKey(), follow: wanted ? 1 : 0 });
+        doctor.is_following = wanted;
+        if (wanted) store.set('follows', true);
+        if (mine === turn) draw(doctor, wanted);
+      } catch (e) {
+        follow.disabled = false;
+        follow.textContent = 'Réessayer';
+      }
+    });
+    const fact = (label, value) => value && h('p', null, h('span', { class: 'sub' }, label), h('br'), value);
+
+    fill(body,
+      h('article', { class: 'card' },
+        h('div', { class: 'who' },
+          h('div', { class: 'avatar', 'aria-hidden': 'true' }, initialsOf(doctor.name)),
+          h('div', null,
+            h('h2', null, 'Dr ' + doctor.name),
+            h('p', { class: 'sub' }, [doctor.category_title, doctor.city].filter(Boolean).join(' · ')),
+            h('p', { class: 'ok' }, 'Médecin vérifié'))),
+        h('div', { class: 'acts' },
+          follow,
+          doctor.public_phone && act('Appeler', tel(doctor.public_phone), { onclick: contact }),
+          doctor.public_phone && act('WhatsApp', whatsapp(doctor.public_phone), { onclick: contact, target: '_blank', rel: 'noopener' }))),
+      justFollowed && h('div', { class: 'card keep' },
+        h('h2', null, 'Vous suivez Dr ' + doctor.name),
+        h('p', { class: 'sub' }, 'Ce médecin reste dans « Mes médecins », en haut de la liste, sur ce téléphone et dans ce navigateur.'),
+        isIos
+          ? h('p', { class: 'sub' }, 'Pour le retrouver d’un geste, ajoutez Furakan à l’écran d’accueil avec le bouton Installer.')
+          : h('p', { class: 'sub' }, 'Dans l’application Furakan, vous pouvez aussi lui écrire et noter vos rendez-vous.'),
+        !isIos && h('div', { class: 'acts' }, act('Télécharger l’application', PLAY, { class: 'act full', target: '_blank', rel: 'noopener' }))),
+      (doctor.clinic_name || place || doctor.public_hours) && h('article', { class: 'card' },
+        h('h2', null, 'Consultation'),
+        fact('Lieu', doctor.clinic_name),
+        fact('Adresse', place),
+        fact('Horaires', doctor.public_hours)),
+      (doctor.languages_spoken || doctor.about) && h('article', { class: 'card' },
+        h('h2', null, 'À propos'),
+        fact('Langues', doctor.languages_spoken),
+        doctor.about && h('p', { class: 'text' }, doctor.about)),
+      h('p', { class: 'note' }, 'Furakan contrôle l’inscription du médecin à l’Ordre. La consultation et les soins relèvent du médecin.'),
+    );
+  }
+
+  api('fetchDirectoryDoctor', { doctor_number: number, follower_key: followerKey() })
+    .then((doctor) => { if (mine === turn) draw(doctor, false); })
+    .catch(() => { if (mine === turn) fill(body, empty(lastCode ? noNetwork() : 'Ce médecin est introuvable.')); });
 }
 
 // -------------------------------------------------------------- places
@@ -478,15 +582,20 @@ const TABS = {
 };
 
 function route() {
-  const name = TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'medecins';
+  // "#dr=NUMBER" is a doctor's page; it belongs to the doctors' tab.
+  let hash = location.hash;
+  try { hash = decodeURIComponent(hash); } catch (e) { /* a broken link opens the directory */ }
+  const asked = /^#dr=([\w-]{1,40})$/.exec(hash);
+  const name = !asked && TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'medecins';
   turn++;
   view.replaceChildren();
-  document.getElementById('title').textContent = TABS[name][0];
+  document.getElementById('title').textContent = asked ? 'Médecin' : TABS[name][0];
   for (const link of document.querySelectorAll('.tabs a')) {
     if (link.dataset.tab === name) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  TABS[name][1]();
+  if (asked) doctorPage(asked[1]);
+  else TABS[name][1]();
   window.scrollTo(0, 0);
 }
 

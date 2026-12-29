@@ -60,3 +60,7 @@ dialog { width: min(92vw, 420px); padding: 20px; border: 0; border-radius: 16px;
 dialog::backdrop { background: rgb(0 0 0 / 45%); }
 dialog h2 { font-size: 18px; margin-bottom: 10px; }
 dialog ol { margin: 0 0 16px; padding-left: 20px; }
+.back { display: inline-flex; align-items: center; text-decoration: none; }
+.keep { border-color: var(--teal); background: var(--soft); }
+.keep h2 { margin-bottom: 4px; }
+.act:disabled { opacity: .6; }
